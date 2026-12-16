@@ -1,0 +1,13 @@
+# Never in an image: secrets, local data, installed or built output.
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/.pytest_cache
+apps/api/var
+apps/api/data
+**/*.tsv
+.git

@@ -1,0 +1,436 @@
+{
+  "about": "Shared test cases for the EC8A checks that run on the agent's own figures. Run by apps/api/tests/test_checks.py (app/services/checks.py, own_checks) and apps/web/tests/ec8a-checks.test.mts (src/lib/ec8a/checks.ts, ownChecks). Each case's fields and parties are applied on top of base. Both implementations must return exactly the expected findings, in order, with the same codes, kinds, fields and messages.",
+  "base": {
+    "fields": {
+      "registered": 812,
+      "accredited": 412,
+      "issued": 450,
+      "unused": 45,
+      "spoiled": 3,
+      "rejected": 7,
+      "valid": 395,
+      "used": 405
+    },
+    "parties": {
+      "ADC": 12,
+      "APC": 140,
+      "LP": 20,
+      "NDC": 8,
+      "PDP": 190,
+      "OTHERS": 25
+    }
+  },
+  "cases": [
+    {
+      "name": "a sheet that adds up",
+      "fields": {},
+      "parties": {},
+      "context": {},
+      "expect": []
+    },
+    {
+      "name": "the register figure matches the one we hold",
+      "fields": {},
+      "parties": {},
+      "context": {
+        "register_held": 812
+      },
+      "expect": []
+    },
+    {
+      "name": "party figures do not add up to total valid votes",
+      "fields": {},
+      "parties": {
+        "PDP": 191
+      },
+      "context": {},
+      "expect": [
+        {
+          "code": "C1_PARTY_SUM",
+          "kind": "check_failed",
+          "fields": [
+            "party:ADC",
+            "party:APC",
+            "party:LP",
+            "party:NDC",
+            "party:PDP",
+            "party:OTHERS",
+            "valid"
+          ],
+          "message": "The party figures add up to 396, but total valid votes is 395."
+        }
+      ]
+    },
+    {
+      "name": "spoiled + rejected + valid is not total used",
+      "fields": {
+        "rejected": 8
+      },
+      "parties": {},
+      "context": {},
+      "expect": [
+        {
+          "code": "C3_USED_SUM",
+          "kind": "check_failed",
+          "fields": [
+            "spoiled",
+            "rejected",
+            "valid",
+            "used"
+          ],
+          "message": "Spoiled (3) + rejected (8) + valid (395) = 406, but total used ballot papers is 405."
+        }
+      ]
+    },
+    {
+      "name": "used + unused is not ballot papers issued",
+      "fields": {
+        "issued": 451
+      },
+      "parties": {},
+      "context": {},
+      "expect": [
+        {
+          "code": "C4_ISSUED_BALANCE",
+          "kind": "check_failed",
+          "fields": [
+            "used",
+            "unused",
+            "issued"
+          ],
+          "message": "Used (405) + unused (45) = 450, but ballot papers issued is 451."
+        }
+      ]
+    },
+    {
+      "name": "accredited above the register (and the turnout flag is not added on top)",
+      "fields": {
+        "registered": 400
+      },
+      "parties": {},
+      "context": {},
+      "expect": [
+        {
+          "code": "RF9_ACCREDITED_OVER_REGISTER",
+          "kind": "red_flag",
+          "fields": [
+            "accredited",
+            "registered"
+          ],
+          "message": "Accredited voters (412) are more than voters on the register (400)."
+        }
+      ]
+    },
+    {
+      "name": "used ballot papers above accredited",
+      "fields": {
+        "accredited": 400
+      },
+      "parties": {},
+      "context": {},
+      "expect": [
+        {
+          "code": "RF9_USED_OVER_ACCREDITED",
+          "kind": "red_flag",
+          "fields": [
+            "used",
+            "accredited"
+          ],
+          "message": "Total used ballot papers (405) are more than accredited voters (400)."
+        }
+      ]
+    },
+    {
+      "name": "a party above accredited",
+      "fields": {
+        "accredited": 150
+      },
+      "parties": {},
+      "context": {},
+      "expect": [
+        {
+          "code": "RF9_USED_OVER_ACCREDITED",
+          "kind": "red_flag",
+          "fields": [
+            "used",
+            "accredited"
+          ],
+          "message": "Total used ballot papers (405) are more than accredited voters (150)."
+        },
+        {
+          "code": "RF9_PARTY_OVER_ACCREDITED",
+          "kind": "red_flag",
+          "fields": [
+            "party:PDP",
+            "accredited"
+          ],
+          "message": "PDP votes (190) are more than accredited voters (150)."
+        }
+      ]
+    },
+    {
+      "name": "the register figure differs from the one we hold",
+      "fields": {},
+      "parties": {},
+      "context": {
+        "register_held": 800
+      },
+      "expect": [
+        {
+          "code": "C6_REGISTER_HELD",
+          "kind": "check_failed",
+          "fields": [
+            "registered"
+          ],
+          "message": "Voters on the register (812) does not match the 800 we hold for this polling unit."
+        }
+      ]
+    },
+    {
+      "name": "turnout above the high alert level",
+      "fields": {
+        "accredited": 760
+      },
+      "parties": {},
+      "context": {},
+      "expect": [
+        {
+          "code": "RF10_TURNOUT_HIGH",
+          "kind": "red_flag",
+          "fields": [
+            "accredited",
+            "registered"
+          ],
+          "message": "Turnout is 93.6% (760 accredited of 812 on the register), above the 90% alert level."
+        }
+      ]
+    },
+    {
+      "name": "turnout exactly at the high alert level is not flagged",
+      "fields": {
+        "registered": 800,
+        "accredited": 720
+      },
+      "parties": {},
+      "context": {},
+      "expect": []
+    },
+    {
+      "name": "turnout below the low alert level",
+      "fields": {
+        "registered": 812,
+        "accredited": 70,
+        "issued": 80,
+        "unused": 15,
+        "spoiled": 1,
+        "rejected": 2,
+        "valid": 62,
+        "used": 65
+      },
+      "parties": {
+        "ADC": 2,
+        "APC": 20,
+        "LP": 3,
+        "NDC": 1,
+        "PDP": 30,
+        "OTHERS": 6
+      },
+      "context": {},
+      "expect": [
+        {
+          "code": "RF10_TURNOUT_LOW",
+          "kind": "red_flag",
+          "fields": [
+            "accredited",
+            "registered"
+          ],
+          "message": "Turnout is 8.6% (70 accredited of 812 on the register), below the 10% alert level."
+        }
+      ]
+    },
+    {
+      "name": "one party above the lopsided alert level",
+      "fields": {},
+      "parties": {
+        "ADC": 5,
+        "APC": 5,
+        "LP": 2,
+        "NDC": 1,
+        "PDP": 380,
+        "OTHERS": 2
+      },
+      "context": {},
+      "expect": [
+        {
+          "code": "RF10_LOPSIDED",
+          "kind": "red_flag",
+          "fields": [
+            "party:PDP",
+            "valid"
+          ],
+          "message": "PDP has 96.2% of total valid votes (380 of 395), above the 95% alert level."
+        }
+      ]
+    },
+    {
+      "name": "no implausible-result flag when the sheet is already flagged",
+      "fields": {},
+      "parties": {
+        "ADC": 5,
+        "APC": 5,
+        "LP": 2,
+        "NDC": 1,
+        "PDP": 380,
+        "OTHERS": 2
+      },
+      "context": {
+        "register_held": 800
+      },
+      "expect": [
+        {
+          "code": "C6_REGISTER_HELD",
+          "kind": "check_failed",
+          "fields": [
+            "registered"
+          ],
+          "message": "Voters on the register (812) does not match the 800 we hold for this polling unit."
+        }
+      ]
+    },
+    {
+      "name": "high turnout and a lopsided result together",
+      "fields": {
+        "accredited": 760
+      },
+      "parties": {
+        "ADC": 5,
+        "APC": 5,
+        "LP": 2,
+        "NDC": 1,
+        "PDP": 380,
+        "OTHERS": 2
+      },
+      "context": {},
+      "expect": [
+        {
+          "code": "RF10_TURNOUT_HIGH",
+          "kind": "red_flag",
+          "fields": [
+            "accredited",
+            "registered"
+          ],
+          "message": "Turnout is 93.6% (760 accredited of 812 on the register), above the 90% alert level."
+        },
+        {
+          "code": "RF10_LOPSIDED",
+          "kind": "red_flag",
+          "fields": [
+            "party:PDP",
+            "valid"
+          ],
+          "message": "PDP has 96.2% of total valid votes (380 of 395), above the 95% alert level."
+        }
+      ]
+    },
+    {
+      "name": "All other parties is never treated as one party",
+      "fields": {},
+      "parties": {
+        "ADC": 3,
+        "APC": 5,
+        "LP": 2,
+        "NDC": 1,
+        "PDP": 4,
+        "OTHERS": 380
+      },
+      "context": {},
+      "expect": []
+    },
+    {
+      "name": "thresholds come from the election settings",
+      "fields": {
+        "accredited": 760
+      },
+      "parties": {
+        "ADC": 5,
+        "APC": 5,
+        "LP": 2,
+        "NDC": 1,
+        "PDP": 380,
+        "OTHERS": 2
+      },
+      "context": {
+        "settings": {
+          "turnout_high_pct": 95,
+          "lopsided_pct": 97
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "nothing entered yet",
+      "fields": {
+        "registered": null,
+        "accredited": null,
+        "issued": null,
+        "unused": null,
+        "spoiled": null,
+        "rejected": null,
+        "valid": null,
+        "used": null
+      },
+      "parties": {
+        "ADC": null,
+        "APC": null,
+        "LP": null,
+        "NDC": null,
+        "PDP": null,
+        "OTHERS": null
+      },
+      "context": {},
+      "expect": []
+    },
+    {
+      "name": "half-typed party table: the sum check waits",
+      "fields": {},
+      "parties": {
+        "PDP": null
+      },
+      "context": {},
+      "expect": []
+    },
+    {
+      "name": "checks run as soon as their own figures are in",
+      "fields": {
+        "registered": 400,
+        "accredited": 412,
+        "issued": null,
+        "unused": null,
+        "spoiled": null,
+        "rejected": null,
+        "valid": null,
+        "used": null
+      },
+      "parties": {
+        "ADC": null,
+        "APC": null,
+        "LP": null,
+        "NDC": null,
+        "PDP": null,
+        "OTHERS": null
+      },
+      "context": {},
+      "expect": [
+        {
+          "code": "RF9_ACCREDITED_OVER_REGISTER",
+          "kind": "red_flag",
+          "fields": [
+            "accredited",
+            "registered"
+          ],
+          "message": "Accredited voters (412) are more than voters on the register (400)."
+        }
+      ]
+    }
+  ]
+}

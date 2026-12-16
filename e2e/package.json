@@ -1,0 +1,12 @@
+{
+  "name": "ballot-insight-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end walk of the agent app and the room on a local stack (never staging).",
+  "scripts": {
+    "walk": "node walk.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

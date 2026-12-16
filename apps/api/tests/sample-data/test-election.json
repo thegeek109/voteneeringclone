@@ -1,0 +1,43 @@
+{
+  "name": "TEST Plateau Governorship 2027",
+  "election_type": "GUBERNATORIAL",
+  "election_date": "2027-02-06",
+  "status": "SCHEDULED",
+  "description": "Test configuration. Placeholder party list (2023 list plus NDC) until the 2027 list is published.",
+  "make_current": true,
+  "parties": [
+    {"code": "A", "name": "Accord"},
+    {"code": "AA", "name": "Action Alliance"},
+    {"code": "AAC", "name": "African Action Congress"},
+    {"code": "ADC", "name": "African Democratic Congress"},
+    {"code": "ADP", "name": "Action Democratic Party"},
+    {"code": "APC", "name": "All Progressives Congress"},
+    {"code": "APGA", "name": "All Progressives Grand Alliance"},
+    {"code": "APM", "name": "Allied Peoples Movement"},
+    {"code": "APP", "name": "Action Peoples Party"},
+    {"code": "BP", "name": "Boot Party"},
+    {"code": "LP", "name": "Labour Party"},
+    {"code": "NDC", "name": "National Democratic Congress"},
+    {"code": "NNPP", "name": "New Nigeria Peoples Party"},
+    {"code": "NRM", "name": "National Rescue Movement"},
+    {"code": "PDP", "name": "Peoples Democratic Party"},
+    {"code": "PRP", "name": "Peoples Redemption Party"},
+    {"code": "SDP", "name": "Social Democratic Party"},
+    {"code": "YPP", "name": "Young Progressives Party"},
+    {"code": "ZLP", "name": "Zenith Labour Party"}
+  ],
+  "tracked": ["PDP", "APC", "ADC", "LP", "NDC"],
+  "settings": {
+    "turnout_high_pct": 90,
+    "turnout_low_pct": 10,
+    "lopsided_pct": 95,
+    "ocr_wait_seconds": 20,
+    "allow_no_photo": false,
+    "photo_max_long_edge_px": 4000,
+    "photo_max_bytes": 20000000,
+    "sheet_title_keywords": ["GOVERNORSHIP"],
+    "checkin_opens_at": null,
+    "checkin_late_at": null,
+    "checkin_far_m": 500
+  }
+}

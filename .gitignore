@@ -1,0 +1,50 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test and coverage
+coverage/
+htmlcov/
+
+# Local photo storage (development)
+apps/api/var/
+apps/api/tests/sample-data/test-agents.csv
+
+# Local data files (e.g. Excel imports); never committed
+apps/api/data/
+
+# Deployment notes and host config; kept local, never committed
+render.yaml
+docs/deployment/

@@ -1,0 +1,9 @@
+lga_code,lga_name,ward_code,ward_name,pu_code,pu_name,registered_voters,latitude,longitude
+98,TEST LGA Alpha,01,TEST Ward Alpha One,031-98-01-001,TEST PU Alpha One A,500,9.9000,8.9000
+98,TEST LGA Alpha,01,TEST Ward Alpha One,031-98-01-002,TEST PU Alpha One B,420,9.9010,8.9010
+98,TEST LGA Alpha,02,TEST Ward Alpha Two,031-98-02-001,TEST PU Alpha Two A,610,9.9100,8.9100
+98,TEST LGA Alpha,02,TEST Ward Alpha Two,031-98-02-002,TEST PU Alpha Two B,350,9.9110,8.9110
+99,TEST LGA Beta,01,TEST Ward Beta One,031-99-01-001,TEST PU Beta One A,480,9.8000,8.8000
+99,TEST LGA Beta,01,TEST Ward Beta One,031-99-01-002,TEST PU Beta One B,530,9.8010,8.8010
+99,TEST LGA Beta,02,TEST Ward Beta Two,031-99-02-001,TEST PU Beta Two A,390,9.8100,8.8100
+99,TEST LGA Beta,02,TEST Ward Beta Two,031-99-02-002,TEST PU Beta Two B,560,9.8110,8.8110

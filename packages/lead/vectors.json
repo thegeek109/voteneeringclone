@@ -1,0 +1,13 @@
+{
+  "about": "Our party's lead over the strongest other party (spec 8.24). The rival is the tracked party with the most votes after ours, ties going to the earlier party on the ballot; 'All other parties' (OTHERS) is never the rival. No own party, or one not on the list: no lead. Run by apps/api/tests/test_exec_dashboard.py and apps/web/tests/executive.test.mts: change all three together.",
+  "cases": [
+    {"name": "ahead", "parties": ["PDP", "APC", "ADC", "OTHERS"], "totals": {"PDP": 500, "APC": 300, "ADC": 100, "OTHERS": 900}, "own": "PDP", "rival": "APC", "lead": 200},
+    {"name": "behind", "parties": ["PDP", "APC", "ADC", "OTHERS"], "totals": {"PDP": 250, "APC": 300, "ADC": 100, "OTHERS": 0}, "own": "PDP", "rival": "APC", "lead": -50},
+    {"name": "rival is whoever is strongest now", "parties": ["PDP", "APC", "ADC", "OTHERS"], "totals": {"PDP": 250, "APC": 100, "ADC": 300, "OTHERS": 0}, "own": "PDP", "rival": "ADC", "lead": -50},
+    {"name": "a tie goes to the earlier party on the ballot", "parties": ["APC", "PDP", "ADC", "OTHERS"], "totals": {"PDP": 10, "APC": 5, "ADC": 5}, "own": "PDP", "rival": "APC", "lead": 5},
+    {"name": "nothing counted yet", "parties": ["PDP", "APC", "OTHERS"], "totals": {}, "own": "PDP", "rival": "APC", "lead": 0},
+    {"name": "own party not set", "parties": ["PDP", "APC", "OTHERS"], "totals": {"PDP": 1}, "own": null, "rival": null, "lead": null},
+    {"name": "own party not on the list", "parties": ["APC", "LP", "OTHERS"], "totals": {"APC": 1}, "own": "PDP", "rival": null, "lead": null},
+    {"name": "only our party and All other parties", "parties": ["PDP", "OTHERS"], "totals": {"PDP": 7, "OTHERS": 9}, "own": "PDP", "rival": null, "lead": 7}
+  ]
+}

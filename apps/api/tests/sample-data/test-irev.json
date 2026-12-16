@@ -1,0 +1,32 @@
+{
+  "_about": "TEST DATA for the INEC comparison screens until IReV fetching exists. Load with: uv run python -m app.cli load-irev --file tests/sample-data/test-irev.json. Image paths are relative to this file. A unit with no reading is queued for the OCR model. Everything loaded is marked as test data.",
+  "units": [
+    {
+      "pu_code": "31-12-02-006",
+      "image": "tiny-sheet.jpg",
+      "source_url": "https://irev.inec.gov.ng/ (test data)",
+      "inec_uploaded_at": "2027-02-06T16:10:00+01:00",
+      "reading": {
+        "fields": {"registered": 812, "accredited": 412, "issued": 450, "unused": 45,
+                   "spoiled": 3, "rejected": 7, "valid": 395, "used": 405},
+        "parties": {"ADC": 12, "APC": 170, "LP": 20, "NDC": 8, "PDP": 160, "OTHERS": 25},
+        "table_total": 395,
+        "sn": "3606",
+        "unsure": []
+      }
+    },
+    {
+      "pu_code": "31-12-02-007",
+      "image": "tiny-sheet.jpg",
+      "source_url": "https://irev.inec.gov.ng/ (test data)",
+      "reading": {
+        "fields": {"registered": 455, "accredited": 300, "issued": 320, "unused": 20,
+                   "spoiled": 1, "rejected": 2, "valid": 297, "used": 300},
+        "parties": {"ADC": 5, "APC": 90, "LP": 12, "NDC": 0, "PDP": 180, "OTHERS": 10},
+        "table_total": 297,
+        "sn": "3607",
+        "unsure": ["party:APC"]
+      }
+    }
+  ]
+}

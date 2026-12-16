@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+/*
+ * Voteneering Situation Room tokens. See CLAUDE.md "UI rules".
+ * Navy carries the UI; gold is an accent only (on navy, or a fill behind navy
+ * text; never gold text on cream). "brand" is the accent that changes with the
+ * theme: navy in light mode, gold in dark mode (with navy text on it).
+ * Status colours are separate from the brand, and every status has text.
+ */
+:root {
+  color-scheme: light;
+  --canvas: #fbfaf7;
+  --surface: #ffffff;
+  --surface-sunken: #f1eee6;
+  --line: #dcd7cb;
+  --line-soft: #ece8df;
+  --ink: #0e1726;
+  --ink-secondary: #2d3748;
+  --ink-muted: #4a5568;
+  /* Input borders on the agent app: 3:1 against white. */
+  --field-line: #857f72;
+
+  --navy-900: #071d36;
+  --navy-700: #0c2d52;
+  --gold: #f2b532;
+  --on-navy: #ffffff;
+  --on-navy-muted: #c9d4e3;
+  --brand: #0c2d52;
+  --on-brand: #ffffff;
+  /* The room's side menu: navy in both themes (a deeper navy in dark). */
+  --side: #071d36;
+
+  --st-ok-bg: #e3f3e9;
+  --st-ok-fg: #0a5a30;
+  --st-wait-bg: #e4eefb;
+  --st-wait-fg: #1d4f91;
+  --st-flag-bg: #fef3c7;
+  --st-flag-fg: #8a4b00;
+  --st-flag-line: #b7791f;
+  --st-none-bg: #eeede8;
+  --st-none-fg: #4a5568;
+  --alert: #b91c1c;
+  --alert-bg: #fde8e8;
+  --alert-fg: #b91c1c;
+
+  --focus: #0c2d52;
+}
+
+/* Situation room only. The agent app is light only. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b1a2e;
+  --surface: #112540;
+  --surface-sunken: #0e2038;
+  --line: #22385a;
+  --line-soft: #1a2e4b;
+  --ink: #e8eef6;
+  --ink-secondary: #cfd9e6;
+  --ink-muted: #afc0d6;
+  --field-line: #5b7397;
+
+  --brand: #f2b532;
+  --on-brand: #071d36;
+  --side: #06152a;
+
+  --st-ok-bg: #133624;
+  --st-ok-fg: #7fe0a6;
+  --st-wait-bg: #132a44;
+  --st-wait-fg: #9cc4f2;
+  --st-flag-bg: #3a2a0c;
+  --st-flag-fg: #f2c46b;
+  --st-flag-line: #a5781e;
+  --st-none-bg: #1a2e4b;
+  --st-none-fg: #afc0d6;
+  --alert-bg: #3a1512;
+  --alert-fg: #ff8a7e;
+
+  --focus: #f2b532;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  /* Display headings (h1 and .font-display): Archivo, wide and heavy. */
+  --font-display: var(--font-archivo), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+  /* IBM Plex Mono is used for every figure. */
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-field-line: var(--field-line);
+
+  --color-navy-900: var(--navy-900);
+  --color-navy-700: var(--navy-700);
+  --color-gold: var(--gold);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-side: var(--side);
+
+  --color-st-ok-bg: var(--st-ok-bg);
+  --color-st-ok-fg: var(--st-ok-fg);
+  --color-st-wait-bg: var(--st-wait-bg);
+  --color-st-wait-fg: var(--st-wait-fg);
+  --color-st-flag-bg: var(--st-flag-bg);
+  --color-st-flag-fg: var(--st-flag-fg);
+  --color-st-flag-line: var(--st-flag-line);
+  --color-st-none-bg: var(--st-none-bg);
+  --color-st-none-fg: var(--st-none-fg);
+  --color-alert: var(--alert);
+  --color-alert-bg: var(--alert-bg);
+  --color-alert-fg: var(--alert-fg);
+  --color-sr-header: var(--sr-header);
+  --color-sr-wall: var(--sr-wall);
+  --color-sr-stage: var(--sr-stage);
+  --color-sr-stage-ink: var(--sr-stage-ink);
+  --color-sr-stage-muted: var(--sr-stage-muted);
+  --color-sr-stage-line: var(--sr-stage-line);
+  --color-sr-stage-control: var(--sr-stage-control);
+  --color-sr-stage-track: var(--sr-stage-track);
+  --color-sr-dot-empty: var(--sr-dot-empty);
+  --color-sr-step-0: var(--sr-step-0);
+  --color-sr-step-1: var(--sr-step-1);
+  --color-sr-step-2: var(--sr-step-2);
+  --color-sr-step-3: var(--sr-step-3);
+  --color-sr-step-4: var(--sr-step-4);
+  --color-sr-step-ink-0: var(--sr-step-ink-0);
+  --color-sr-step-ink-1: var(--sr-step-ink-1);
+  --color-sr-step-ink-2: var(--sr-step-ink-2);
+  --color-sr-step-ink-3: var(--sr-step-ink-3);
+  --color-sr-step-ink-4: var(--sr-step-ink-4);
+  --color-sr-off: var(--sr-off);
+  --color-sr-off-line: var(--sr-off-line);
+  --color-sr-off-ink: var(--sr-off-ink);
+  --color-sr-accent: var(--sr-accent);
+  --color-sr-on-accent: var(--sr-on-accent);
+  --color-sr-alert: var(--sr-alert);
+  --color-sr-warn: var(--sr-warn);
+  --color-sr-live: var(--sr-live);
+  --color-party-pdp: var(--party-pdp);
+  --color-party-apc: var(--party-apc);
+  --color-party-adc: var(--party-adc);
+  --color-party-lp: var(--party-lp);
+  --color-party-ndc: var(--party-ndc);
+  --color-party-others: var(--party-others);
+  --color-party-extra-0: var(--party-extra-0);
+  --color-party-extra-1: var(--party-extra-1);
+  --color-party-extra-2: var(--party-extra-2);
+  --color-party-extra-3: var(--party-extra-3);
+  --color-sr-tied: var(--sr-tied);
+  --color-sr-canvas: var(--sr-canvas);
+  --color-sr-line: var(--sr-line);
+  --color-sr-ink: var(--sr-ink);
+  --color-sr-head: var(--sr-head);
+  --color-sr-muted: var(--sr-muted);
+  --color-sr-link: var(--sr-link);
+  --color-sr-seg-on: var(--sr-seg-on);
+  --color-sr-seg-on-ink: var(--sr-seg-on-ink);
+  --color-sr-bar: var(--sr-bar);
+  --color-sr-bar-filling: var(--sr-bar-filling);
+  --color-sr-hemi-empty: var(--sr-hemi-empty);
+  --color-sr-tag-danger: var(--sr-tag-danger);
+  --color-sr-tag-warn: var(--sr-tag-warn);
+  --color-cmp-match: var(--cmp-match);
+  --color-cmp-match-bg: var(--cmp-match-bg);
+  --color-cmp-match-fg: var(--cmp-match-fg);
+  --color-cmp-differs: var(--cmp-differs);
+  --color-cmp-differs-bg: var(--cmp-differs-bg);
+  --color-cmp-differs-fg: var(--cmp-differs-fg);
+  --color-cmp-waiting: var(--cmp-waiting);
+  --color-cmp-waiting-bg: var(--cmp-waiting-bg);
+  --color-cmp-waiting-fg: var(--cmp-waiting-fg);
+  --color-cmp-none: var(--cmp-none);
+  --color-cmp-none-bg: var(--cmp-none-bg);
+  --color-cmp-none-fg: var(--cmp-none-fg);
+  --color-cmp-diff-cell: var(--cmp-diff-cell);
+}
+
+/*
+ * Situation picture (Overview, State pages, Wall screen): the bright palette.
+ * The stage (hero, dots, map) is always deep indigo; the page around it is
+ * cream in light mode and near-black in dark. Map and dot scale, least to
+ * most complete: --sr-step-0 .. --sr-step-4. Hot pink marks the selection,
+ * the rings on states that are behind, and primary buttons. Alerts are their
+ * own red and amber, never a party colour. Every status still has text.
+ */
+:root {
+  --sr-header: #0b1437;
+  --sr-wall: #080f2e;
+  --sr-stage: #0e1a4a;
+  --sr-stage-ink: #ffffff;
+  --sr-stage-muted: #b4c0f0;
+  --sr-stage-line: #27377c;
+  --sr-stage-control: #34448f;
+  --sr-stage-track: #1c2a63;
+  --sr-dot-empty: #5a6bb5;
+  --sr-step-0: #1b2a6b;
+  --sr-step-1: #2d5be3;
+  --sr-step-2: #17a2f0;
+  --sr-step-3: #1fd6b0;
+  --sr-step-4: #d4f25a;
+  --sr-step-ink-0: #e8eeff;
+  --sr-step-ink-1: #ffffff;
+  --sr-step-ink-2: #0b1437;
+  --sr-step-ink-3: #0b1437;
+  --sr-step-ink-4: #0b1437;
+  --sr-off: #0a1238;
+  --sr-off-line: #4a5aa8;
+  --sr-off-ink: #7f8bd0;
+  --sr-accent: #ff5c93;
+  --sr-on-accent: #0b1437;
+  --sr-alert: #ff4d5a;
+  --sr-warn: #ffb020;
+  --sr-live: #4ade80;
+  --party-pdp: #3b82f6;
+  --party-apc: #ff8a1f;
+  --party-adc: #12c9a0;
+  --party-lp: #ffd23f;
+  --party-ndc: #b26bff;
+  --party-others: #8a93a3;
+  --party-extra-0: #c084fc;
+  --party-extra-1: #5eead4;
+  --party-extra-2: #fda4af;
+  --party-extra-3: #a3a3a3;
+  --sr-tied: #e3e9ff;
+  /* The page around the stage (light). */
+  --sr-canvas: #f7f5ef;
+  --sr-line: #ddd8cb;
+  --sr-ink: #0e1726;
+  --sr-head: #1b2a6b;
+  --sr-muted: #485468;
+  --sr-link: #1b2a6b;
+  --sr-seg-on: #1b2a6b;
+  --sr-seg-on-ink: #ffffff;
+  --sr-bar: #1b2a6b;
+  --sr-bar-filling: rgba(27, 42, 107, 0.3);
+  --sr-hemi-empty: #b9b3a4;
+  --sr-tag-danger: #b4232a;
+  --sr-tag-warn: #8a5300;
+  /* INEC comparison: the four statuses (bar, badge background, badge text). */
+  --cmp-match: #1fd6b0;
+  --cmp-match-bg: #ddf7ef;
+  --cmp-match-fg: #0a5a47;
+  --cmp-differs: #ff5c93;
+  --cmp-differs-bg: #ffe1ea;
+  --cmp-differs-fg: #a3123f;
+  --cmp-waiting: #ffb020;
+  --cmp-waiting-bg: #fff0cc;
+  --cmp-waiting-fg: #7a4b00;
+  --cmp-none: #6b7a90;
+  --cmp-none-bg: #e8ebf3;
+  --cmp-none-fg: #3c485e;
+  --cmp-diff-cell: #fff1f5;
+}
+[data-theme="dark"] {
+  --sr-canvas: #08111f;
+  --sr-line: #22364f;
+  --sr-ink: #eaf0f8;
+  --sr-head: #ffffff;
+  --sr-muted: #a9b8cc;
+  --sr-link: #ff5c93;
+  --sr-seg-on: #ff5c93;
+  --sr-seg-on-ink: #0b1437;
+  --sr-bar: #1fd6b0;
+  --sr-bar-filling: rgba(31, 214, 176, 0.35);
+  --sr-hemi-empty: #4a5aa8;
+  --sr-tag-danger: #ff8a8e;
+  --sr-tag-warn: #ffc95c;
+  --cmp-match-bg: rgba(31, 214, 176, 0.16);
+  --cmp-match-fg: #5be8c8;
+  --cmp-differs-bg: rgba(255, 92, 147, 0.18);
+  --cmp-differs-fg: #ff9bbd;
+  --cmp-waiting-bg: rgba(255, 176, 32, 0.18);
+  --cmp-waiting-fg: #ffc95c;
+  --cmp-none: #8693a8;
+  --cmp-none-bg: rgba(134, 147, 168, 0.22);
+  --cmp-none-fg: #c9d2df;
+  --cmp-diff-cell: rgba(255, 92, 147, 0.12);
+}
+
+/* Display headings. Outside any layer on purpose, so they win over the
+   weight and tracking utilities that the older screens put on their h1s. */
+h1,
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+/* Base rules live in the base layer so Tailwind utilities can override them.
+   (Unlayered, "font: inherit" beat every button's font-bold and text size,
+   and "text-decoration: none" beat every underline.) */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+/* Sign-in page motion: the tick draws once, the gold rule sweeps in, the
+   content rises. The reduced-motion rule below cuts them to nothing. */
+.vn-draw {
+  stroke-dasharray: 60;
+  animation: vn-draw 1s cubic-bezier(0.6, 0, 0.2, 1) 0.25s both;
+}
+.vn-sweep {
+  transform-origin: left;
+  animation: vn-sweep 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.4s both;
+}
+.vn-rise {
+  animation: vn-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.vn-rise-2 {
+  animation: vn-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+.vn-rise-3 {
+  animation: vn-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+@keyframes vn-draw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vn-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes vn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* data-focus-ring="none": focused by script only so nothing else starts
+   selected (e.g. the title of "How did the call go?"); never keyboard-reached. */
+:focus-visible:not([data-focus-ring="none"]) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PIN slips (room setup): print only the slips, in black on white, never
+   split across pages. Everything else on the page is hidden. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .pin-slips,
+  .pin-slips * {
+    visibility: visible;
+  }
+  .pin-slips {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    overflow: visible;
+    background: #fff;
+    color: #000;
+  }
+  .pin-slips-toolbar {
+    display: none;
+  }
+  .pin-slip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+  .pin-slip {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

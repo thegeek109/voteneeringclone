@@ -1,0 +1,81 @@
+/* The public live site (spec 8.20). Light only, whatever the room's theme. */
+.live-site {
+  font-family: var(--font-schibsted), system-ui, sans-serif;
+  color: #0b1426;
+  background: #ffffff;
+  color-scheme: light;
+  min-height: 100vh;
+}
+.live-site .fig {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.live-site a {
+  color: #2f4be0;
+}
+.live-site a:hover {
+  color: #0b1426;
+}
+.live-site :focus-visible {
+  outline: 3px solid #3d5afe;
+  outline-offset: 2px;
+}
+.live-site .band :focus-visible {
+  outline-color: #a9bbff;
+}
+.live-site .lt {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+.live-site .lt th,
+.live-site .lt td {
+  border-bottom: 1px solid #e3e8f0;
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+@media (max-width: 639px) {
+  .live-site .lt th,
+  .live-site .lt td {
+    padding: 12px 6px;
+  }
+}
+.live-site .lt.tight th,
+.live-site .lt.tight td {
+  padding: 12px 8px;
+}
+.live-site .lt thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #56637a;
+  border-bottom: 1.5px solid #0b1426;
+}
+.live-site .lt tfoot th,
+.live-site .lt tfoot td {
+  border-bottom: none;
+  border-top: 1.5px solid #0b1426;
+}
+.live-site .not-in-fill {
+  background: repeating-linear-gradient(135deg, #eef1f6 0 6px, #e1e6ee 6px 12px);
+}
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(110, 139, 255, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(110, 139, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(110, 139, 255, 0);
+  }
+}
+.live-site .pulse {
+  animation: live-pulse 2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-site .pulse {
+    animation: none;
+  }
+}

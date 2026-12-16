@@ -1,0 +1,48 @@
+# Local Postgres + PostGIS for the API tests ("fast run"). Development only.
+#
+#   docker compose up -d --wait test-db     start it (about 10 s)
+#   docker compose down                     stop it; all data is gone
+#
+# Disposable by design: the data lives in memory (tmpfs) and is lost when the
+# container stops. Durability is switched off for speed. Bound to 127.0.0.1
+# only, so nothing outside this computer can reach it; for that reason it
+# uses no password (trust). Never point anything real at it.
+#
+# Matches the Neon test branch: Postgres 18, PostGIS 3.6, with only the
+# postgis and pgcrypto extensions (infrastructure/test-db/20-match-neon.sql
+# removes the image's extras).
+
+name: ballot-insight
+
+services:
+  test-db:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ballot_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command:
+      - postgres
+      - -c
+      - fsync=off
+      - -c
+      - synchronous_commit=off
+      - -c
+      - full_page_writes=off
+    ports:
+      # 55432: well clear of a local Postgres on 5432.
+      - "127.0.0.1:55432:5432"
+    # Postgres's shared memory (parallel queries, hash joins). Docker's default
+    # of 64 MB fills up on national-sized data and makes queries fail or crawl.
+    shm_size: 1gb
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      # Drops the image's extra extensions so the database matches Neon.
+      - ./infrastructure/test-db/20-match-neon.sql:/docker-entrypoint-initdb.d/20-match-neon.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ballot_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
